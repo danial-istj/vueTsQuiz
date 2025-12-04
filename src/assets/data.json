@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "question": "Which HTML tag is used to create a hyperlink?",
+    "answers": [
+      {"text": "<link>", "correct": false},
+      {"text": "<a>", "correct": true},
+      {"text": "<href>", "correct": false},
+      {"text": "<url>", "correct": false}
+    ]
+  },
+  {
+    "id": 2,
+    "question": "What does CSS stand for?",
+    "answers": [
+      {"text": "Cascading Style Sheets", "correct": true},
+      {"text": "Creative Style System", "correct": false},
+      {"text": "Computer Styling Syntax", "correct": false},
+      {"text": "Color Style Selector", "correct": false}
+    ]
+  },
+  {
+    "id": 3,
+    "question": "Which JavaScript keyword is used to declare a constant?",
+    "answers": [
+      {"text": "var", "correct": false},
+      {"text": "let", "correct": false},
+      {"text": "const", "correct": true},
+      {"text": "constant", "correct": false}
+    ]
+  },
+  {
+    "id": 4,
+    "question": "Which Vue directive is used for conditional rendering?",
+    "answers": [
+      {"text": "v-model", "correct": false},
+      {"text": "v-bind", "correct": false},
+      {"text": "v-if", "correct": true},
+      {"text": "v-show", "correct": false}
+    ]
+  },
+  {
+    "id": 5,
+    "question": "Which method is used to parse JSON in JavaScript?",
+    "answers": [
+      {"text": "JSON.parse()", "correct": true},
+      {"text": "JSON.convert()", "correct": false},
+      {"text": "JSON.toObject()", "correct": false},
+      {"text": "JSON.read()", "correct": false}
+    ]
+  }
+]

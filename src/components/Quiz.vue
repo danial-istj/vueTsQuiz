@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="container" v-if="!gameEnded">
     <h1 class="question">{{ currentQuestion.question }}</h1>
     <div class="info">
       <p>Question {{ currentIndex + 1 }} of 5</p>
@@ -9,7 +9,7 @@
     <div class="answers">
       <ul>
         <li v-for="(item, index) in currentQuestion.answers" @click="select(item.correct)" :style="showResults
-          ? { border: item.correct ? '2px solid green' : '2px solid red' }
+          ? { border: item.correct ? '1px solid green' : '1px solid red' }
           : {}
           ">{{ item.text }}</li>
       </ul>
@@ -19,10 +19,13 @@
       <div class="progress" :style="{ width: progress + '%' }"></div>
     </div>
   </div>
+
+  <Result v-else :score="score" :total="data.length" @restart="restart"/>
+
 </template>
 
 <script lang="ts" setup>
-
+import Result from './Result.vue'
 import { ref } from 'vue'
 import { computed } from 'vue'
 import data from '../assets/data.json'
@@ -39,6 +42,7 @@ const currentQuestion = computed<Question>(() => {
   return data[currentIndex.value]
 })
 const showResults = ref<boolean>(false)
+const gameEnded=ref<boolean>(false)
 
 function select(selectedAnswer: boolean): void {
   if (selectedAnswer) {
@@ -49,7 +53,7 @@ function select(selectedAnswer: boolean): void {
   setTimeout(() => {
     showResults.value = false
     if (currentIndex.value < data.length - 1) currentIndex.value++
-    else alert('Quiz Ended!')
+    else gameEnded.value=true
 
   }, 1000)
 }
@@ -58,6 +62,11 @@ const progress = computed<number>(() => {
   return (currentIndex.value / data.length) * 100
 })
 
+function restart():void{
+  gameEnded.value=false
+  currentIndex.value=0
+  score.value=0
+}
 </script>
 
 <style>
